@@ -1,0 +1,22 @@
+# Plaintext secrets — encrypt these to *.enc before committing
+tools/secrets/paper.env
+tools/secrets/*.env
+!tools/secrets/*.env.example
+
+# Age private keys — never commit
+tools/secrets/age-key.txt
+tools/secrets/*.key
+**/keys.txt
+
+# Captures may contain plaintext session data
+captures/
+
+# Rust build artifacts
+target/
+Cargo.lock.bak
+
+# Editor
+.idea/
+.vscode/
+*.swp
+.DS_Store

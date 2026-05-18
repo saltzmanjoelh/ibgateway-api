@@ -1,0 +1,16 @@
+# SOPS creation rules for ibgateway-api secrets.
+#
+# Each entry maps a path regex to the age recipients allowed to decrypt
+# files at that path. Add a developer by appending their age public key
+# to the relevant `age:` list, then re-running `sops updatekeys` against
+# every affected file so existing ciphertext is re-wrapped to the new
+# recipient set.
+#
+# IMPORTANT: the recipient below is a DEMO key generated in an ephemeral
+# Claude Code sandbox. It MUST be rotated before this repo is used with
+# real IBKR credentials. See tools/secrets/README.md.
+
+creation_rules:
+  - path_regex: tools/secrets/.*\.env$
+    age: >-
+      age1xg3xfw5l6x99yga8exmuxg9k9lrpzjkmkz2nt88v6fkdgzmusggsc63lww
